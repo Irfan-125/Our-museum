@@ -76,7 +76,6 @@
   .hud-zoom{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
   .hud-zoom button{width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid rgba(214,183,122,.7);background:rgba(14,22,41,.88);color:#FFD166;font-size:1.05rem;font-weight:700}
   @keyframes hudFade{0%,70%{opacity:1}100%{opacity:.55}}
-  .hud-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(14,22,41,.85);color:#FFF9F2;font-size:.76rem;font-weight:600;padding:8px 15px;border-radius:999px;z-index:4;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
   #errOverlay{position:absolute;inset:auto 10px 56px 10px;z-index:9;display:none;background:#7A1F1F;color:#fff;padding:10px 14px;font-size:.85rem;border-radius:8px}
 
   /* chapter narrative card + nav (APK footer) */
@@ -289,7 +288,6 @@
             <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
           </div>
         </div>
-        <div class="hud-hint" id="hudHint">🕹 Joystick to walk · Drag to look around · Tap things to open them</div>
         <div id="joy" role="application" aria-label="Virtual joystick — drag to walk the couple in any direction"><div id="joyKnob">✥</div></div>
         <div id="joyLabel">Walk</div>
         <div id="errOverlay" role="alert"></div>
@@ -669,7 +667,6 @@ function setChapter(n, skipScroll){
   el("chapName").textContent=meta.name;
   el("hudKicker").textContent="Chapter "+chapter;
   el("hudRoom").textContent=meta.name;
-  el("hudHint").textContent = chapter===5 ? "🌙 Night room · tap the glowing stars" : (chapter===6 ? "🐾 Follow Milo's glowing paw-prints · tap Milo" : "🕹 Joystick to walk · Drag anywhere to look around · tap things to open them");
   var dots=el("dots").children;
   for(var i=0;i<dots.length;i++) dots[i].classList.toggle("on", i===chapter-1);
   for(var c=1;c<=7;c++) el("panel"+c).classList.toggle("show", c===chapter);
